@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedidos Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+    header { background:#111; color:#fff; padding:15px; text-align:center; }
+    .container { max-width:900px; margin:auto; padding:20px; }
+    .produtos { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; }
+    .produto { background:#fff; padding:15px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+    button { background:#28a745; border:none; color:#fff; padding:10px; width:100%; cursor:pointer; border-radius:5px; }
+    button:hover { opacity:.9 }
+    .carrinho { background:#fff; padding:15px; border-radius:8px; margin-top:20px; }
+    input, select { width:100%; padding:8px; margin:5px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📦 Lanchonete HOOKAH</h1>
+</header>
+
+<div class="container">
+
+<h2>Produtos</h2>
+<div class="produtos">
+  <div class="produto">
+    <h3>X-Burger</h3>
+    <p>R$ 15,00</p>
+    <button onclick="addCarrinho('X-Burger',15)">Adicionar</button>
+  </div>
+  <div class="produto">
+    <h3>X-Salada</h3>
+    <p>R$ 18,00</p>
+    <button onclick="addCarrinho('X-Salada',18)">Adicionar</button>
+  </div>
+  <div class="produto">
+    <h3>Refrigerante</h3>
+    <p>R$ 6,00</p>
+    <button onclick="addCarrinho('Refrigerante',6)">Adicionar</button>
+  </div>
+</div>
+
+<div class="carrinho">
+  <h2>🛒 Carrinho</h2>
+  <ul id="lista"></ul>
+  <p><strong>Total: R$ <span id="total">0</span></strong></p>
+
+  <h3>Endereço de Entrega</h3>
+  <input type="text" id="endereco" placeholder="Rua, número, bairro">
+
+  <h3>Forma de Pagamento</h3>
+  <select id="pagamento">
+    <option>Pix</option>
+    <option>Cartão</option>
+    <option>Dinheiro</option>
+  </select>
+
+  <button onclick="finalizar()">Finalizar Pedido</button>
+</div>
+
+</div>
+
+<script>
+let total = 0;
+let itens = [];
+
+function addCarrinho(nome, preco) {
+  itens.push(nome);
+  total += preco;
+  document.getElementById('lista').innerHTML += `<li>${nome} - R$ ${preco}</li>`;
+  document.getElementById('total').innerText = total;
+}
+
+function finalizar() {
+  let endereco = document.getElementById('endereco').value;
+  let pagamento = document.getElementById('pagamento').value;
+
+  if(endereco === ''){
+    alert('Informe o endereço!');
+    return;
+  }
+
+  let msg = `Pedido:%0A${itens.join(', ')}%0ATotal: R$ ${total}%0AEndereço: ${endereco}%0APagamento: ${pagamento}`;
+  window.open(`https://wa.me/5500000000000?text=${msg}`);
+}
+</script>
+
+</body>
+</html>
